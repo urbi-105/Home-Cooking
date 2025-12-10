@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Simple Recipe Finder</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: darkgreen;
+      font-family: Georgia, serif;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .search-box {
+      display: block;
+      margin: 0 auto 20px;
+      width: 260px;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      display: block;
+      margin: 0 auto 30px;
+      padding: 6px 16px;
+      cursor: pointer;
+      color: white;
+      background-color: rgb(186, 32, 32);
+    }
+
+    .recipe-name:hover {
+      color: darkgreen;
+    }
+
+    #recipeList {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 0;
+    }
+
+    img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .recipe-name {
+      margin-top: 8px;
+      font-family: Georgia, serif;
+      font-weight: bold;
+    }
+
+    li {
+      list-style: none;
+      text-align: center;
+      cursor: pointer;
+      width: 160px;
+    }
+
+    li:hover {
+      transform: scale(1.03);
+    }
+
+    #recipeDetails {
+      display: none;
+      margin-top: 40px;
+    }
+
+    #recipeTitle {
+      text-align: center;
+      color: darkgreen;
+      font-family: Georgia, serif;
+      margin-bottom: 20px;
+    }
+
+    .details-box {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .ingredients,
+    .steps {
+      flex: 1;
+      max-width: 500px;
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .ingredients li,
+    .steps li {
+      white-space: nowrap;
+      line-height: 1.6;
+    }
+
+    .ingredients ul,
+    .steps ol {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Home Cookings</h1>
+<p class="subtitle">Cozy Home-like Comfort Recipes</p>
+
+<input
+  class="search-box"
+  type="text"
+  id="search"
+  placeholder="Search recipe name"
+/>
+
+<button onclick="showRecipes()">Search</button>
+
+<ul id="recipeList"></ul>
+
+<div id="recipeDetails">
+  <h2 id="recipeTitle"></h2>
+
+  <div class="details-box">
+    <div class="ingredients">
+      <h3>Ingredients</h3>
+      <ul id="ingredientsList"></ul>
+    </div>
+
+    <div class="steps">
+      <h3>Steps</h3>
+      <ol id="stepsList"></ol>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    const recipes = [
+      {
+        name: "Alu Bhorta",
+        image: "https://www.shanazrafiq.com/wp-content/uploads/2018/02/3-DSC_0030.jpg",
+        ingredients: [
+          "Boiled potato",
+          "Finely chopped Onion",
+          "Green or Dry red chilis",
+          "Mustard oil",
+          "Salt"
+        ],
+        steps: [
+          "Finely mash the potatoes",
+          "Fry the chillis of your choice",
+          "Pound the chillis with salt",
+          "Add chopped onions in the pounded chillis",
+          "Add mustard oil in the mixture",
+          "Add mashed potatoes and mix well",
+          "Serve with rice and enjoy!"
+        ]
+      },
+      {
+        name: "Dim Bhuna",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTey4O6wVsWruEyUJvDuMnb98aR8cc9HMCSWg&s",
+        ingredients: [
+          "Boiled eggs",
+          "Chopped Onions",
+          "Green chilli",
+          "Tomato paste",
+          "Salt",
+          "Spices- Garam masala, Grounded cumin, Grounded coriender seeds",
+          "Turmeric powder",
+          "Red chilli powder (optional)",
+          "Oil"
+        ],
+        steps: [
+          "Put oil in a pan",
+          "Add onions and fry untill golden brown",
+          "Add termeric powder, red chilli powder, salt, spices into the pan",
+          "Add tomato paste and mix well",
+          "Lastly add boiled eggs and cook for 5 minutes",
+          "Serve with rice and enjoy!"
+        ]
+      },
+      {
+        name: "Dal Bhuna",
+        image: "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics/dal_bhuna.jpg",
+        ingredients: [
+          "Masoor/Red Lentil",
+          "Water",
+          "Chopped Onions",
+          "Green chilli",
+          "Tomato paste",
+          "Salt",
+          "Spices- Garam masala, Grounded cumin, Grounded coriender seeds",
+          "Turmeric powder",
+          "Red chilli powder (optional)",
+          "Oil",
+          "Ginger Garlic paste"
+        ],
+        steps: [
+          "Combine rinsed dal, 3 cups water, turmeric powder, and salt in a pot",
+          "Cook until the lentils are soft and mushy",
+          "Mash lightly if needed",
+          "Add oil and chopped onions, garlic, and ginger in a seperate pan",
+          "Saute untill golden brown",
+          "Add green chilies and chopped tomatoes into the pan",
+          "Stir in the red chili powder, cumin powder, and coriander powder",
+          "Pour the dal mixture into the pan and cook for 2-3 minutes",
+          "Serve hot with rice or roti"
+        ]
+      },
+      {
+        name: "Panta Bhat",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBp5EVwS-gd0xggK7v-zStcOc-B1D26gi85A&s",
+        ingredients: [
+          "Day old Cooked rice",
+          "Water",
+          "Salt",
+          "Onion and chilli",
+          "Mustard oil"
+        ],
+        steps: [
+          "Soak rice in water overnight",
+          "Add salt, mustard oil and mix well",
+          "Serve with onion, chilli or bhorta and enjoy!"
+      ],
+      },
+      {
+        name: "Alu Bhaji",
+        image: "https://i.ytimg.com/vi/KTJgTzTZEzs/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAFsiLAZ0QEX5nPD8e0XSnMbxeH3w",
+        ingredients: [
+          "Potato",
+          "Salt",
+          "Turmeric powder",
+          "Cumin powder, Coriander Powder",
+          "Onion and chilli",
+          "Oil"
+        ],
+        steps: [
+          "Finely chop potatoes and onions",
+          "Put oil, chopped onions and chillis in a pan",
+          "Fry untill onions turn golden brown",
+          "Add the chopped potatoes ans stir well",
+          "Cook untill potatoes cooks crispy",
+          "Serve and eat with hot rice"
+      ],
+      }
+    ];
+
+    function showRecipes() {
+    const searchText = document.getElementById("search").value.toLowerCase();
+    const list = document.getElementById("recipeList");
+    list.innerHTML = "";
+
+    recipes.forEach(recipe => {
+      if (recipe.name.toLowerCase().includes(searchText)) {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <img src="${recipe.image}">
+          <p class="recipe-name">${recipe.name}</p>
+        `;
+        li.onclick = () => showDetails(recipe);
+        list.appendChild(li);
+      }
+    });
+  }
+
+  function showDetails(recipe) {
+    document.getElementById("recipeDetails").style.display = "block";
+    document.getElementById("recipeTitle").innerText = recipe.name;
+
+    const ingredientsList = document.getElementById("ingredientsList");
+    const stepsList = document.getElementById("stepsList");
+
+    ingredientsList.innerHTML = "";
+    stepsList.innerHTML = "";
+
+    recipe.ingredients.forEach(item => {
+      const li = document.createElement("li");
+      li.innerText = item;
+      ingredientsList.appendChild(li);
+    });
+
+    recipe.steps.forEach(step => {
+      const li = document.createElement("li");
+      li.innerText = step;
+      stepsList.appendChild(li);
+    });
+
+    document.getElementById("recipeDetails")
+      .scrollIntoView({ behavior: "smooth" });
+  }
+
+  showRecipes();
+</script>
+
+</body>
+</html>
